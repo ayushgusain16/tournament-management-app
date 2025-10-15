@@ -3,7 +3,7 @@ import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import { Link, Outlet } from 'react-router-dom';
 
-const HomeComponent = () => {
+const Layout = () => {
   return (
     <div style={{ backgroundColor: '#f0f0f0', minHeight: '100vh' }}>
       <Navbar expand="lg" className="bg-dark navbar-dark mb-4 shadow-sm">
@@ -35,4 +35,4 @@ const HomeComponent = () => {
   )
 }
 
-export default HomeComponent
+export default Layout

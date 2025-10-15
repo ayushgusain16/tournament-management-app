@@ -1,8 +1,22 @@
-import '../App.css'
 import { Dropdown, InputGroup } from 'react-bootstrap'
 import 'bootstrap-icons/font/bootstrap-icons.css'
+import { useState } from 'react'
+import '../../App.css'
 
-const FilterComponent = () => {
+const FilterComponent = ({ onSearchChange, onAgeFilterChange }) => {
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedAge, setSelectedAge] = useState('all')
+
+  const handleSearchChange = (e) => {
+    const value = e.target.value
+    setSearchTerm(value)
+    onSearchChange(value)
+  }
+
+  const handleAgeFilter = (ageRange) => {
+    setSelectedAge(ageRange)
+    onAgeFilterChange(ageRange)
+  }
   return (
     <div className="container mt-4">
       <div className="row justify-content-end align-items-center">
@@ -12,9 +26,10 @@ const FilterComponent = () => {
               <i className="bi bi-funnel"></i> Filter by Age
             </Dropdown.Toggle>
             <Dropdown.Menu>
-              <Dropdown.Item>gt-16 & lt-25</Dropdown.Item>
-              <Dropdown.Item>gt-25 & lt-35</Dropdown.Item>
-              <Dropdown.Item>gt-35</Dropdown.Item>
+              <Dropdown.Item onClick={() => handleAgeFilter('all')} active={selectedAge === 'all'}>All Ages</Dropdown.Item>
+              <Dropdown.Item onClick={() => handleAgeFilter('16-25')} active={selectedAge === '16-25'}>16-25 years</Dropdown.Item>
+              <Dropdown.Item onClick={() => handleAgeFilter('26-35')} active={selectedAge === '26-35'}>26-35 years</Dropdown.Item>
+              <Dropdown.Item onClick={() => handleAgeFilter('35+')} active={selectedAge === '35+'}>Above 35 years</Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
           <InputGroup style={{ maxWidth: '300px' }}>
@@ -26,6 +41,8 @@ const FilterComponent = () => {
               placeholder="Search..."
               className="form-control shadow-sm border-secondary"
               style={{ borderLeft: 'none' }}
+              value={searchTerm}
+              onChange={handleSearchChange}
             />
           </InputGroup>
         </div>
